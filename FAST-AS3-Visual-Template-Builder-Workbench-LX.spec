@@ -1,5 +1,5 @@
 Summary: F5 BIG-IP FAST (AS3) Visual Template Builder - iApps LX package (builder UI + iControl LX worker)
-Name: f5-fast-template-builder-workbench-lx
+Name: FAST-AS3-Visual-Template-Builder-Workbench-LX
 Version: 1.0.0
 Release: 7
 BuildArch: noarch
@@ -17,7 +17,7 @@ Browser-based visual builder for F5 BIG-IP FAST (AS3) templates: drag and drop
 blocks, expose form fields, validate, and export the FAST template (YAML),
 the rendered AS3 declaration or a template set (.zip).
 Installed as an iControl LX / Applications LX package on BIG-IP. Includes an
-iControl LX worker at /mgmt/shared/f5-fast-template-builder-workbench-lx for
+iControl LX worker at /mgmt/shared/FAST-AS3-Visual-Template-Builder-Workbench-LX for
 Applications LX registration.
 
 %prep
