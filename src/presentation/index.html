@@ -29,17 +29,19 @@ header.top .btn.pri{background:var(--accent);border-color:var(--accent);color:#f
 dialog{max-width:min(540px,92vw);padding:20px 22px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:0 12px 36px #0004}
 dialog::backdrop{background:#1f263066}dialog h2{font:800 18px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 12px}
 dialog p{margin:0 0 10px;font-size:14px}dialog .disc{color:var(--mute);font-size:13px}dialog form{display:flex;justify-content:flex-end;margin-top:14px}
-/* New UI design: dark navy header, light content area, blue accent (classic stays the default) */
-:root[data-ui=new]{--prof:#7b8cff;--logic:#aab6e6;--bg:#eef1f5;--panel:#ffffff;--panel2:#f5f7fa;--line:#d3dae3;--ink:#1d2733;--mute:#5b6776;--accent:#0a6ed1;--focus:#0a6ed1;--gut:#e3e8ef;--chrome-top:#0f1a2e;--chrome-bot:#0f1a2e}
-:root[data-ui=new] header.top{border-bottom-color:#22314f}
-:root[data-ui=new] header.top .btn,:root[data-ui=new] header.top .pill{background:#1b2a45;color:#e8eefc;border-color:#2c3d5e}
-:root[data-ui=new] header.top .btn:hover{border-color:#0a6ed1}
-:root[data-ui=new] header.top .btn.pri{background:#0a6ed1;border-color:#0a6ed1;color:#fff}
-:root[data-ui=new] header.top .btn.pri:hover{background:#0858a8}
-:root[data-ui=new] .btn.pri{background:#0a6ed1;border-color:#0a6ed1;color:#fff}
-:root[data-ui=new] .btn.pri:hover{background:#0858a8}
+/* New UI design: dark navy, red accent (same palette as irule-editor-ng-workbench-lx in dark mode); classic stays the default */
+:root[data-ui=new]{color-scheme:dark;--bg:#0d1d3a;--panel:#122039;--panel2:#16284a;--line:#22365a;--ink:#eae9e5;--mute:#7f93b8;--accent:#e4002b;--focus:#e4002b;--gut:#0a1730;--chrome-top:#0a1730;--chrome-bot:#0a1730;--prof:#7b8cff;--logic:#aab6e6;--ok:#4fc1c6;--warn:#f7c948;--err:#ff6a52}
+:root[data-ui=new] body{background:var(--bg);color:var(--ink)}
+:root[data-ui=new] header.top{background:#0a1730;border-bottom-color:#22365a}
+:root[data-ui=new] .btn,:root[data-ui=new] .pill,:root[data-ui=new] header.top .btn,:root[data-ui=new] header.top .pill{background:#16284a;color:#eae9e5;border-color:#22365a}
+:root[data-ui=new] .btn:hover,:root[data-ui=new] header.top .btn:hover{border-color:#e4002b}
+:root[data-ui=new] .btn.pri,:root[data-ui=new] header.top .btn.pri{background:#e4002b;border-color:#e4002b;color:#fff}
+:root[data-ui=new] .btn.pri:hover,:root[data-ui=new] header.top .btn.pri:hover{background:#b8001f}
 :root[data-ui=new] .stage{background-color:#0f172a;background-image:radial-gradient(#243354 1px,transparent 1px)}
-:root[data-ui=new] .btn:hover{border-color:#0a6ed1}
+:root[data-ui=new] .chip.f{border-color:#e4002b;color:#ff8fa3}
+:root[data-ui=new] .lv.info{background:#16284a;color:#9ec5ff}
+:root[data-ui=new] .pbox .lbl{color:#9ec5ff}
+:root[data-ui=new] select.btn,:root[data-ui=new] input,:root[data-ui=new] textarea{background:#0d1d3a;color:#eae9e5;border-color:#22365a}
 .brand{font:800 20px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;margin-right:6px;white-space:nowrap}
 .brand .sep{color:var(--mute);font-weight:400;margin:0 2px}
 .brand small{display:block;font:500 12px system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--mute);letter-spacing:0}
