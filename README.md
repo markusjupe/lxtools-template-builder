@@ -10,18 +10,12 @@ Build, validate and export **F5 BIG-IP FAST** templates by drag and drop, withou
 
 ## Features
 
-- **Visual canvas**: drag blocks from the palette, connect them with "cables" and arrange them in LTM order. Virtual servers, pools, monitors, profiles, certificates, policies and more.
-- **Inspector**: edit block and template settings, and choose which settings become form fields for the people who deploy the template.
-- **Live checks**: warnings and info messages for common FAST pitfalls (escaping, TLS 1.3 cipher groups, info fields, AS3 references).
-- **Form preview**: see the input form that operators get when they deploy the template.
-- **Outputs**: the FAST template (YAML), the rendered AS3 declaration (JSON) and a `.zip` template set ready to import into BIG-IP FAST.
-- **Import**: load an existing template set (`.zip`) or a single template (`.yaml`) and keep editing it.
-- **Projects**: save and reopen work in progress as a project file.
-- **Starting points**: begin from one of the built-in F5 FAST template sets or from an empty canvas.
-- **Undo / redo**.
-- **Design**: Classic UI (look of the BIG-IP Configuration utility) or New UI (dark navy, red accent, like the iRule Editor NG dark theme). Choose it in the header; the choice is remembered in the browser.
-- **Canvas zoom**: 25 to 200 percent with the zoom buttons in the toolbar, Ctrl+wheel (around the pointer), or Ctrl+plus, Ctrl+minus and Ctrl+0.
-- **Pan**: drag with the left mouse button on empty canvas to move the view. Drag blocks to move them.
+- **Visual canvas**: drag blocks, connect them and arrange them in LTM order.
+- **Inspector and form preview**: choose which settings become form fields for operators.
+- **Live checks**: warnings for common FAST pitfalls.
+- **Export**: the FAST template (YAML), the rendered AS3 declaration (JSON) or a `.zip` template set. Import and projects are supported.
+- **Design and view**: Classic or New UI, canvas zoom and pan.
+- **Starting points**: built-in F5 FAST template sets or an empty canvas.
 
 The builder works on files in the browser. It does not read or change the BIG-IP configuration and does not deploy anything to the device.
 
