@@ -11,10 +11,9 @@
 /* VOICE: a precise engineering workbench – calm, dense, no decoration that does not carry meaning.
    IDEA: a network patch panel – building blocks are modules, references are patch cables.
    PICTURE: the live canvas of blocks and cables is the first thing on screen.
-   COLOUR and TYPE: navy ground in both themes; tones from one scale (blue, teal, yellow, red) code block families; system UI font and system monospace (no web fonts).
+   COLOUR and TYPE: look of the BIG-IP Configuration utility (light chrome, slate header, red accent); tones from one scale (red, teal, yellow, blue) code block families; system UI font and system monospace (no web fonts).
    LAYOUT: top bar, palette | canvas | inspector, output tabs below; stacks under 900px. */
-:root{color-scheme:dark;--bg:#0b1433;--panel:#111c44;--panel2:#16224f;--line:#26346b;--ink:#e8ecff;--mute:#9aa6d6;--vs:#e8452c;--pool:#4fc1c6;--tls:#f7e463;--prof:#6f80ff;--logic:#c9d2ff;--snat:#ff9fd0;--ok:#4fc1c6;--warn:#f7e463;--err:#ff6a52;--focus:#f7e463}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ececec;--panel:#ffffff;--panel2:#f3f3f3;--line:#c4c9ce;--ink:#1f2630;--mute:#5d6670;--accent:#E4002B;--vs:#d9480f;--pool:#0f7f86;--tls:#9a7600;--prof:#3c52d6;--logic:#4f5f9e;--snat:#b8306f;--ok:#1e7a3a;--warn:#9a5b00;--err:#b3261e;--focus:#E4002B;--gut:#dfe3e7;--chrome-top:#8e9ca8;--chrome-bot:#5f6e7b}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -23,16 +22,22 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 code,pre,.mono{font-family:ui-monospace,"Cascadia Mono","Cascadia Code",Consolas,Menlo,"DejaVu Sans Mono",monospace}
 .app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh}
-header.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #46515c;background:linear-gradient(var(--chrome-top),var(--chrome-bot));color:#fff}
+header.top .brand,header.top .brand b{color:#fff}header.top .brand small,header.top .brand .sep{color:#e8edf2}
+header.top .btn,header.top .pill{background:#eef1f4;color:#1f2630;border-color:#46515c}header.top .btn:hover{border-color:var(--accent)}
+header.top .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}header.top .btn.pri:hover{background:#b8001f}
+dialog{max-width:min(540px,92vw);padding:20px 22px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:0 12px 36px #0004}
+dialog::backdrop{background:#1f263066}dialog h2{font:800 18px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 12px}
+dialog p{margin:0 0 10px;font-size:14px}dialog .disc{color:var(--mute);font-size:13px}dialog form{display:flex;justify-content:flex-end;margin-top:14px}
 .brand{font:800 20px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;margin-right:6px;white-space:nowrap}
 .brand .sep{color:var(--mute);font-weight:400;margin:0 2px}
 .brand small{display:block;font:500 12px system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--mute);letter-spacing:0}
 @media (max-width:1700px){.brand small{display:none}}
 .tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .btn{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.btn:hover{border-color:#3b4fd8}
-.btn.pri{background:#3b4fd8;border-color:#3b4fd8;font-weight:600}
-.btn.pri:hover{background:#4c5fe6}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.pri:hover{background:#b8001f}
 .btn.sm{min-height:32px;padding:0 10px;font-size:13px}
 .btn:disabled{opacity:.45;cursor:default}
 select.btn{padding-right:28px;max-width:190px}
@@ -49,7 +54,7 @@ aside.pal{overflow:auto;padding:12px}
 .pitem:hover{background:var(--panel2)}
 .pitem .sw{width:10px;height:26px;border-radius:3px;flex:none}
 .pal p{font-size:12px;color:var(--mute);margin:14px 4px 0}
-.stage{position:relative;overflow:auto;background-color:var(--bg);background-image:radial-gradient(#22306a 1px,transparent 1px);background-size:22px 22px}
+.stage{position:relative;overflow:auto;background-color:#e5e7ea;background-image:radial-gradient(#c4c9ce 1px,transparent 1px);background-size:22px 22px}
 .board{position:relative;width:1500px;height:1100px}
 svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .card{position:absolute;width:230px;border-radius:10px;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 18px #0006;user-select:none;touch-action:none;cursor:grab}
@@ -62,7 +67,7 @@ svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .card .sm{padding:0 10px 8px 26px;font-size:12px;color:var(--mute);font-family:ui-monospace,"Cascadia Mono","Cascadia Code",Consolas,Menlo,"DejaVu Sans Mono",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card .bd{display:flex;flex-wrap:wrap;gap:4px;padding:0 10px 9px 26px}
 .chip{font-size:11px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
-.chip.f{border-color:#3b4fd8;color:#b9c3ff}
+.chip.f{border-color:var(--accent);color:#8a0020}
 .chip.o{border-color:var(--tls);color:var(--tls)}
 .chip.e{border-color:var(--err);color:var(--err)}
 .chip.w{border-color:var(--warn);color:var(--warn)}
@@ -88,12 +93,12 @@ textarea.code{font-family:ui-monospace,"Cascadia Mono","Cascadia Code",Consolas,
 .prop .ph{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:6px}
 .prop .ph span{font-size:13px;font-weight:600}
 .ftog{font-size:12px;min-height:30px;padding:0 9px;border-radius:15px;border:1px solid var(--line);background:transparent;color:var(--mute);white-space:nowrap}
-.ftog.on{background:#3b4fd8;border-color:#3b4fd8;color:#fff}
-.pbox{margin-top:8px;padding:10px;border-radius:8px;background:var(--panel2);border:1px solid #33429a}
-.pbox .lbl{font-size:12px;color:#b9c3ff}
+.ftog.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pbox{margin-top:8px;padding:10px;border-radius:8px;background:var(--panel2);border:1px solid var(--line)}
+.pbox .lbl{font-size:12px;color:#1f4fa0}
 .pbox .in{min-height:36px;font-size:14px}
 .sw2{display:inline-flex;align-items:center;gap:10px;min-height:36px;cursor:pointer;font-size:14px}
-.sw2 input{width:20px;height:20px;accent-color:#4fc1c6}
+.sw2 input{width:20px;height:20px;accent-color:#0f7f86}
 .sec{font:600 12px system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--mute);margin:18px 0 6px}
 .rule{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;background:var(--panel)}
 .rule .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
@@ -105,11 +110,11 @@ section.out{display:grid;grid-template-rows:auto minmax(0,1fr);height:290px;back
 .tab.on{color:var(--ink);border-bottom-color:var(--focus)}
 .tabs .btn{margin-left:auto;align-self:center}
 .pane{overflow:auto;padding:12px 16px}
-pre.code{margin:0;font-size:12.5px;line-height:1.5;white-space:pre;color:#d7ddff}
+pre.code{margin:0;font-size:12.5px;line-height:1.5;white-space:pre;color:var(--ink)}
 .iss{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:6px;cursor:pointer}
 .iss:hover{background:var(--panel)}
 .lv{font-size:11px;font-weight:700;padding:1px 8px;border-radius:9px;flex:none;margin-top:2px}
-.lv.error{background:var(--err);color:#1a0500}.lv.warn{background:var(--warn);color:#2a2400}.lv.info{background:#33429a;color:#dfe4ff}
+.lv.error{background:var(--err);color:#fff}.lv.warn{background:var(--warn);color:#fff}.lv.info{background:#d6e4f5;color:#1f4fa0}
 .okmsg{color:var(--ok);font-weight:600}
 .form{max-width:760px}
 .form .info{border-left:3px solid var(--pool);background:var(--panel);padding:10px 12px;margin-bottom:10px;border-radius:0 8px 8px 0}
@@ -118,12 +123,12 @@ pre.code{margin:0;font-size:12.5px;line-height:1.5;white-space:pre;color:#d7ddff
 .form .ff{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:4px 16px;padding:9px 0;border-top:1px solid var(--line)}
 .form .ff .t{font-weight:600;font-size:14px}
 .form .ff .d{font-size:12px;color:var(--mute)}
-.form .ff .nm{font-size:11px;color:#7f8bc0}
+.form .ff .nm{font-size:11px;color:var(--mute)}
 .ovl{position:fixed;inset:0;background:#050a1fcc;display:grid;place-items:center;padding:16px;z-index:30}
 .dlg{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:0 20px 60px #000c}
 .dlg h2{font:800 24px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;margin:0 0 6px}
 .dlg .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
-.prev{display:grid;gap:6px;padding:12px;border-radius:8px;background:var(--bg);border:1px solid #33429a;margin:4px 0 10px}
+.prev{display:grid;gap:6px;padding:12px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);margin:4px 0 10px}
 .prev div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
 .prev span{color:var(--mute)}
 .prev b{overflow-wrap:anywhere}
@@ -142,7 +147,7 @@ pre.code{margin:0;font-size:12.5px;line-height:1.5;white-space:pre;color:#d7ddff
 .bi p{margin:6px 0;font-size:13px}
 .bi .k{color:var(--mute)}
 .tpl{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer;min-height:44px}
-.tpl:hover{border-color:#3b4fd8}
+.tpl:hover{border-color:var(--accent)}
 .prev .bad{margin:4px 0 0;color:var(--err);font-weight:600;font-size:13px}
 .toasts{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:20;max-width:min(420px,calc(100vw - 32px))}
 .toast{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--pool);border-radius:8px;padding:10px 12px;box-shadow:0 8px 24px #000a;font-size:14px}
@@ -187,10 +192,11 @@ pre.code{margin:0;font-size:12.5px;line-height:1.5;white-space:pre;color:#d7ddff
       <button class="btn" id="saveProj">Save project</button>
       <button class="btn" id="expAs3">AS3 JSON</button>
       <button class="btn pri" id="expZip">Export template set (.zip)</button>
+      <button class="btn" id="aboutBtn">About</button>
     </div>
   </header>
   <div class="main">
-    <div class="palwrap"><aside class="pal" id="palette" aria-label="Building blocks"></aside><div class="credit">F5 BIG-IP FAST (AS3) | Visual Template Builder<br>Author: Markus Jupe</div></div>
+    <div class="palwrap"><aside class="pal" id="palette" aria-label="Building blocks"></aside><div class="credit">F5 BIG-IP FAST (AS3) | Visual Template Builder<br>Author: Markus Jupe · v1.0.0 · MIT License</div></div>
     <div class="stage" id="stage">
       <div class="board" id="board"><svg class="links" id="links"></svg></div>
     </div>
@@ -207,6 +213,15 @@ pre.code{margin:0;font-size:12.5px;line-height:1.5;white-space:pre;color:#d7ddff
     <div class="pane" id="pane"></div>
   </section>
 </div>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">F5 BIG-IP FAST (AS3) | Visual Template Builder</h2>
+  <p><b>Version:</b> 1.0.0 (built 2026-12-12)</p>
+  <p>Builds, validates and exports F5 BIG-IP FAST templates by drag and drop, without hand-writing YAML. It runs entirely in the browser; it does not read or change the BIG-IP configuration.</p>
+  <p><b>Author:</b> Markus Jupe</p>
+  <p><b>License:</b> MIT License. Copyright (c) 2026 Markus Jupe. The full text is in the LICENSE file of the project.</p>
+  <p class="disc">For lab and debug use only. Community tool, not an F5 product and not supported by F5. Test every template on a lab BIG-IP before use. F5, BIG-IP, TMOS and FAST are trademarks of F5, Inc.</p>
+  <form method="dialog"><button class="btn pri">Close</button></form>
+</dialog>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <footer class="sr">F5 BIG-IP FAST (AS3) | Visual Template Builder – Author: Markus Jupe</footer>
 <script>
@@ -2227,7 +2242,7 @@ function setupBoard() {
       drag.b.x = nx; drag.b.y = ny; drag.card.style.left = nx + 'px'; drag.card.style.top = ny + 'px'; drawLinks();
     } else {
       const x1 = drag.b.x + W, y1 = drag.b.y + 27;
-      drawLinks(`<path d="M${x1},${y1} C${x1 + 60},${y1} ${x - 60},${y} ${x},${y}" fill="none" stroke="#f7e463" stroke-width="2" stroke-dasharray="5 5"/>`);
+      drawLinks(`<path d="M${x1},${y1} C${x1 + 60},${y1} ${x - 60},${y} ${x},${y}" fill="none" stroke="#E4002B" stroke-width="2" stroke-dasharray="5 5"/>`);
     }
   });
   const end = e => {
@@ -2862,5 +2877,6 @@ if (window.claude && window.claude.use) window.claude.use('downloads').then(d =>
 }
 
 </script>
+<script>document.getElementById("aboutBtn").addEventListener("click",function(){document.getElementById("about").showModal();});</script>
 </body>
 </html>
