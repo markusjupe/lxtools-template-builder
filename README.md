@@ -27,7 +27,7 @@ The builder works on files in the browser. It does not read or change the BIG-IP
 
 ## Install
 
-Download the RPM and `SHA256SUMS` from the [latest release](https://github.com/markusjupe/f5-fast-template-builder-workbench-LX/releases/latest) and check the checksum:
+Download the RPM and `SHA256SUMS` from the [latest release](https://github.com/markusjupe/F5-FAST-AS3-Template-Builder-Workbench-LX/releases/latest) and check the checksum:
 
 ```sh
 sha256sum -c SHA256SUMS
