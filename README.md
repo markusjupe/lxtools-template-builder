@@ -21,6 +21,7 @@ Build, validate and export **F5 BIG-IP FAST** templates by drag and drop, withou
 - **Undo / redo**.
 - **Design**: Classic UI (look of the BIG-IP Configuration utility) or New UI (dark navy, red accent, like the iRule Editor NG dark theme). Choose it in the header; the choice is remembered in the browser.
 - **Canvas zoom**: 25 to 200 percent with the zoom buttons in the toolbar, Ctrl+wheel (around the pointer), or Ctrl+plus, Ctrl+minus and Ctrl+0.
+- **Pan**: drag with the left mouse button on empty canvas to move the view. Drag blocks to move them.
 
 The builder works on files in the browser. It does not read or change the BIG-IP configuration and does not deploy anything to the device.
 

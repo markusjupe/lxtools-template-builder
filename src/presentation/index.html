@@ -69,6 +69,7 @@ aside.pal{overflow:auto;padding:12px}
 .pal p{font-size:12px;color:var(--mute);margin:14px 4px 0}
 .stage{position:relative;overflow:auto;background-color:#e5e7ea;background-image:radial-gradient(#c4c9ce 1px,transparent 1px);background-size:22px 22px}
 .board-wrap{position:relative}
+.stage{cursor:grab}.stage.panning{cursor:grabbing}
 .board{position:relative;width:1500px;height:1100px;transform-origin:0 0}
 .zoomctl{display:inline-flex;align-items:center}.zoomctl .btn{min-width:34px;justify-content:center;border-radius:0;padding:0 8px}
 .zoomctl .btn:first-child{border-radius:8px 0 0 8px}.zoomctl .btn:last-child{border-radius:0 8px 8px 0}
@@ -2259,6 +2260,20 @@ function setupBoard() {
     if (!e.ctrlKey) return; e.preventDefault();
     const r = st.getBoundingClientRect(); setZoom(zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1), { x: e.clientX - r.left, y: e.clientY - r.top });
   }, { passive: false });
+  // left-drag on empty canvas pans the view; card drags and link handles are handled by the board
+  let pan = null;
+  st.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.target.closest('.card')) return;
+    pan = { x: e.clientX, y: e.clientY, l: st.scrollLeft, t: st.scrollTop };
+    try { st.setPointerCapture(e.pointerId); } catch (err) {}
+    st.classList.add('panning');
+  });
+  st.addEventListener('pointermove', e => {
+    if (!pan) return;
+    st.scrollLeft = pan.l - (e.clientX - pan.x); st.scrollTop = pan.t - (e.clientY - pan.y);
+  });
+  const endPan = () => { pan = null; st.classList.remove('panning'); };
+  st.addEventListener('pointerup', endPan); st.addEventListener('pointercancel', endPan);
   $('zoomIn').onclick = () => stepZoom(1); $('zoomOut').onclick = () => stepZoom(-1); $('zoomReset').onclick = () => setZoom(1);
   st.addEventListener('dragover', e => { e.preventDefault(); st.classList.add('drop'); });
   st.addEventListener('dragleave', () => st.classList.remove('drop'));
