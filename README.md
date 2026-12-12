@@ -4,7 +4,9 @@ Build, validate and export **F5 BIG-IP FAST** templates by drag and drop, withou
 
 > **For lab and debug use only.** Community tool, not an F5 product and not supported by F5. Test every template on a lab BIG-IP before use.
 
-![Canvas with blocks, cables and the inspector](docs/screenshots/canvas.png)
+![Builder: canvas with blocks and cables, inspector and checks](docs/screenshots/builder.png)
+
+![Canvas at 150 percent zoom](docs/screenshots/canvas-zoom-150.png)
 
 ## Features
 
