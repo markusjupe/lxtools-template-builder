@@ -17,7 +17,7 @@
 "use strict";
 
 var VERSION = "1.0.0";
-var BLOCK_NAME = "FAST Template Builder - Workbench (LX)";
+var BLOCK_NAME = "FAST (AS3) - Visual Template Builder - Workbench (LX)";
 var PRESENTATION = "https://localhost/iapps/f5-fast-template-builder-workbench-lx/index.html";
 var NOOP_PROCESSOR = "https://localhost/mgmt/shared/iapp/processors/noop";
 
