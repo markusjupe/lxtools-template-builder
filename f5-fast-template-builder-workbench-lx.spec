@@ -1,7 +1,7 @@
 Summary: F5 BIG-IP FAST (AS3) Visual Template Builder - iApps LX package (builder UI + iControl LX worker)
 Name: f5-fast-template-builder-workbench-lx
 Version: 1.0.0
-Release: 1
+Release: 3
 BuildArch: noarch
 Group: Development/Tools
 License: MIT
