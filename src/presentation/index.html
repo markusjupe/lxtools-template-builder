@@ -2179,10 +2179,6 @@ function renderBoard() {
   });
   board.style.width = maxX + 'px'; board.style.height = maxY + 'px'; applyZoom();
   board.querySelectorAll('.lane').forEach(n => n.remove());
-  if (project.meta.lanes) FTB.LAYERS.forEach((l, i) => {
-    if (!project.blocks.some(b => TYPES[b.type].layer === l.id)) return;
-    const d = document.createElement('div'); d.className = 'lane'; d.style.left = (30 + i * COLW) + 'px'; d.textContent = (i + 1) + ' · ' + l.label; board.appendChild(d);
-  });
   if (!project.blocks.length) {
     const e = document.createElement('div'); e.className = 'empty';
     e.innerHTML = '<b>Start with a virtual server</b>Drag an HTTPS virtual server from the left onto this canvas, then add a pool, a monitor and TLS blocks and connect them with the round handles. Or pick a preset at the top.';
