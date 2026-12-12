@@ -17,6 +17,7 @@ Build, validate and export **F5 BIG-IP FAST** templates by drag and drop, withou
 - **Projects**: save and reopen work in progress as a project file.
 - **Starting points**: begin from one of the built-in F5 FAST template sets or from an empty canvas.
 - **Undo / redo**.
+- **Canvas zoom**: 25 to 200 percent with the zoom buttons in the toolbar, Ctrl+wheel (around the pointer), or Ctrl+plus, Ctrl+minus and Ctrl+0.
 
 The builder works on files in the browser. It does not read or change the BIG-IP configuration and does not deploy anything to the device.
 

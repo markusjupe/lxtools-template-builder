@@ -55,7 +55,11 @@ aside.pal{overflow:auto;padding:12px}
 .pitem .sw{width:10px;height:26px;border-radius:3px;flex:none}
 .pal p{font-size:12px;color:var(--mute);margin:14px 4px 0}
 .stage{position:relative;overflow:auto;background-color:#e5e7ea;background-image:radial-gradient(#c4c9ce 1px,transparent 1px);background-size:22px 22px}
-.board{position:relative;width:1500px;height:1100px}
+.board-wrap{position:relative}
+.board{position:relative;width:1500px;height:1100px;transform-origin:0 0}
+.zoomctl{display:inline-flex;align-items:center}.zoomctl .btn{min-width:34px;justify-content:center;border-radius:0;padding:0 8px}
+.zoomctl .btn:first-child{border-radius:8px 0 0 8px}.zoomctl .btn:last-child{border-radius:0 8px 8px 0}
+#zoomLbl{display:inline-block;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
 svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .card{position:absolute;width:230px;border-radius:10px;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 18px #0006;user-select:none;touch-action:none;cursor:grab}
 .card.sel{border-color:var(--focus);box-shadow:0 0 0 2px var(--focus),0 8px 22px #0008}
@@ -181,6 +185,7 @@ pre.code{margin:0;font-size:12.5px;line-height:1.5;white-space:pre;color:var(--i
       <button class="btn" id="undo" title="Undo (Ctrl+Z)">Undo</button>
       <button class="btn" id="redo" title="Redo (Ctrl+Y)">Redo</button>
       <button class="btn" id="arrange" title="Place blocks in columns: Virtual Server → Policies → Profiles → Ciphers → iRules → Pools → Nodes → Monitors → SNAT">Arrange in LTM order</button>
+      <span class="zoomctl" role="group" aria-label="Canvas zoom"><button class="btn" id="zoomOut" title="Zoom out (Ctrl+-, or Ctrl+wheel)" aria-label="Zoom out">&minus;</button><button class="btn" id="zoomReset" title="Reset zoom to 100% (Ctrl+0)"><span id="zoomLbl">100%</span></button><button class="btn" id="zoomIn" title="Zoom in (Ctrl++, or Ctrl+wheel)" aria-label="Zoom in">+</button></span>
     </div>
     <span class="spacer"></span>
     <div class="tb">
@@ -198,7 +203,7 @@ pre.code{margin:0;font-size:12.5px;line-height:1.5;white-space:pre;color:var(--i
   <div class="main">
     <div class="palwrap"><aside class="pal" id="palette" aria-label="Building blocks"></aside></div>
     <div class="stage" id="stage">
-      <div class="board" id="board"><svg class="links" id="links"></svg></div>
+      <div class="board-wrap" id="boardWrap"><div class="board" id="board"><svg class="links" id="links"></svg></div></div>
     </div>
     <aside class="insp" id="insp" aria-label="Properties"></aside>
   </div>
@@ -2112,7 +2117,7 @@ function addBlock(type, x, y) {
   if (autoExpose()) exposeKeys(b);
   change(() => project.blocks.push(b));
   select(b.id);
-  const st = $('stage'); st.scrollTo({ left: Math.max(0, b.x - 80), top: Math.max(0, b.y - 80), behavior: 'smooth' });
+  const st = $('stage'); st.scrollTo({ left: Math.max(0, b.x - 80) * zoom, top: Math.max(0, b.y - 80) * zoom, behavior: 'smooth' });
 }
 
 /* ---------- board ---------- */
@@ -2158,7 +2163,7 @@ function renderBoard() {
     board.appendChild(el);
     maxX = Math.max(maxX, b.x + W + 300); maxY = Math.max(maxY, b.y + 400);
   });
-  board.style.width = maxX + 'px'; board.style.height = maxY + 'px';
+  board.style.width = maxX + 'px'; board.style.height = maxY + 'px'; applyZoom();
   board.querySelectorAll('.lane').forEach(n => n.remove());
   if (project.meta.lanes) FTB.LAYERS.forEach((l, i) => {
     if (!project.blocks.some(b => TYPES[b.type].layer === l.id)) return;
@@ -2210,31 +2215,63 @@ function drawLinks(temp) {
   svg.innerHTML = P + (temp || '');
 }
 
+/* ---------- canvas zoom: board coordinates stay unscaled; the board is scaled with a transform ---------- */
+let zoom = 1;
+const ZOOM_LEVELS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
+// board coordinates of a pointer event, independent of the zoom
+function boardPt(e) { const r = $('board').getBoundingClientRect(); return { x: (e.clientX - r.left) / zoom, y: (e.clientY - r.top) / zoom }; }
+// apply the current zoom to the board, its wrapper (scroll area) and the label
+function applyZoom() {
+  const board = $('board'), wrap = $('boardWrap');
+  board.style.transform = 'scale(' + zoom + ')';
+  wrap.style.width = (parseFloat(board.style.width) || 1500) * zoom + 'px';
+  wrap.style.height = (parseFloat(board.style.height) || 1100) * zoom + 'px';
+  $('zoomLbl').textContent = Math.round(zoom * 100) + '%';
+}
+// change zoom and keep the board point under the anchor (stage viewport px) in place; default anchor is the viewport centre
+function setZoom(z, anchor) {
+  const nz = Math.min(ZOOM_LEVELS[ZOOM_LEVELS.length - 1], Math.max(ZOOM_LEVELS[0], z));
+  if (Math.abs(nz - zoom) < 1e-9) return;
+  const st = $('stage'), a = anchor || { x: st.clientWidth / 2, y: st.clientHeight / 2 };
+  const bx = (st.scrollLeft + a.x) / zoom, by = (st.scrollTop + a.y) / zoom;
+  zoom = nz; applyZoom();
+  st.scrollLeft = bx * zoom - a.x; st.scrollTop = by * zoom - a.y;
+}
+function stepZoom(dir) {
+  const next = dir > 0 ? ZOOM_LEVELS.find(l => l > zoom + 1e-9) : [...ZOOM_LEVELS].reverse().find(l => l < zoom - 1e-9);
+  if (next) setZoom(next);
+}
+
 /* drag: palette drop, card move, connect */
 function setupBoard() {
   const st = $('stage'), board = $('board');
+  st.addEventListener('wheel', e => {
+    if (!e.ctrlKey) return; e.preventDefault();
+    const r = st.getBoundingClientRect(); setZoom(zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1), { x: e.clientX - r.left, y: e.clientY - r.top });
+  }, { passive: false });
+  $('zoomIn').onclick = () => stepZoom(1); $('zoomOut').onclick = () => stepZoom(-1); $('zoomReset').onclick = () => setZoom(1);
   st.addEventListener('dragover', e => { e.preventDefault(); st.classList.add('drop'); });
   st.addEventListener('dragleave', () => st.classList.remove('drop'));
   st.addEventListener('drop', e => {
     e.preventDefault(); st.classList.remove('drop');
     const type = e.dataTransfer.getData('text/plain'); if (!TYPES[type]) return;
-    const r = board.getBoundingClientRect();
-    addBlock(type, e.clientX - r.left - W / 2, e.clientY - r.top - 20);
+    const p = boardPt(e);
+    addBlock(type, p.x - W / 2, p.y - 20);
   });
   let drag = null;
   board.addEventListener('pointerdown', e => {
     const card = e.target.closest('.card'); if (!card) { if (e.target === board || e.target.id === 'links') select(null); return; }
-    const b = byId(card.dataset.id); const r = board.getBoundingClientRect();
+    const b = byId(card.dataset.id); const p0 = boardPt(e);
     if (e.target.classList.contains('handle')) {
       drag = { mode: 'link', b, card }; card.setPointerCapture(e.pointerId); e.preventDefault(); return;
     }
     if (sel !== b.id) select(b.id);
-    drag = { mode: 'move', b, card, ox: e.clientX - r.left - b.x, oy: e.clientY - r.top - b.y, before: snap(), moved: false };
+    drag = { mode: 'move', b, card, ox: p0.x - b.x, oy: p0.y - b.y, before: snap(), moved: false };
     card.setPointerCapture(e.pointerId);
   });
   board.addEventListener('pointermove', e => {
     if (!drag) return;
-    const r = board.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const pt = boardPt(e), x = pt.x, y = pt.y;
     if (drag.mode === 'move') {
       const nx = Math.max(0, Math.round(x - drag.ox)), ny = Math.max(0, Math.round(y - drag.oy));
       if (!drag.moved && Math.abs(nx - drag.b.x) + Math.abs(ny - drag.b.y) < 4) return;
@@ -2553,7 +2590,7 @@ function renderPane() {
     p.innerHTML = (last.errors ? '' : `<p class="okmsg">${last.warns ? 'The template is valid. Review the warnings below.' : 'No problems found – the template renders a valid AS3 declaration.'}</p>`) +
       last.issues.map((i, n) => `<div class="iss" data-n="${n}" tabindex="0"><span class="lv ${i.level}">${i.level === 'warn' ? 'warning' : i.level}</span><span>${esc(i.msg)}</span></div>`).join('') +
       `<p style="font-size:12px;color:var(--mute);margin-top:12px">Checks cover the builder rules, FAST pitfalls (escaping, TLS 1.3 cipher group, info fields) and AS3 references. Final validation happens when AS3 deploys on the BIG-IP.</p>`;
-    p.querySelectorAll('.iss').forEach(el => el.addEventListener('click', () => { const i = last.issues[+el.dataset.n]; if (i.block) { select(i.block); const b = byId(i.block); $('stage').scrollTo({ left: Math.max(0, b.x - 60), top: Math.max(0, b.y - 60), behavior: 'smooth' }); } }));
+    p.querySelectorAll('.iss').forEach(el => el.addEventListener('click', () => { const i = last.issues[+el.dataset.n]; if (i.block) { select(i.block); const b = byId(i.block); $('stage').scrollTo({ left: Math.max(0, b.x - 60) * zoom, top: Math.max(0, b.y - 60) * zoom, behavior: 'smooth' }); } }));
   } else if (tab === 'yaml') {
     p.innerHTML = `<pre class="code">${esc(last.yaml || '')}</pre>`;
   } else if (tab === 'as3') {
@@ -2706,6 +2743,9 @@ function setupTopRest() {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !inField) { e.preventDefault(); e.shiftKey ? redo() : undo(); }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y' && !inField) { e.preventDefault(); redo(); }
     if ((e.key === 'Delete' || e.key === 'Backspace') && !inField && sel) { e.preventDefault(); deleteBlock(byId(sel)); }
+    if ((e.ctrlKey || e.metaKey) && !inField && (e.key === '+' || e.key === '=')) { e.preventDefault(); stepZoom(1); }
+    if ((e.ctrlKey || e.metaKey) && !inField && e.key === '-') { e.preventDefault(); stepZoom(-1); }
+    if ((e.ctrlKey || e.metaKey) && !inField && e.key === '0') { e.preventDefault(); setZoom(1); }
     if (e.key === 'Escape' && !inField) select(null);
   });
 }
