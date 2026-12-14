@@ -23,6 +23,8 @@ The builder works on files in the browser. It does not read or change the BIG-IP
 
 ## Install
 
+Tested on BIG-IP 21.1.0.4 and 17.5.1.
+
 Download the RPM and `SHA256SUMS` from the [latest release](https://github.com/markusjupe/lxtools-template-builder/releases/latest) and check the checksum:
 
 ```sh
