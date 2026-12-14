@@ -29,6 +29,18 @@ Download the RPM and `SHA256SUMS` from the [latest release](https://github.com/m
 sha256sum -c SHA256SUMS
 ```
 
+### In the F5 GUI
+
+1. Log in to the BIG-IP web UI as an administrator.
+2. Go to **iApps > Package Management LX**.
+3. Click **Import**, choose `lxtools-template-builder-1.0.0-0.noarch.rpm` from your computer and upload it.
+4. Select the package and click **Install**. Wait until the installation shows as finished.
+5. Open the builder as described below.
+
+Menu and button names can differ slightly between BIG-IP versions.
+
+### From the command line (REST)
+
 Upload the RPM to `/var/config/rest/downloads/` on the BIG-IP. The upload endpoint needs a `Content-Range` header, so send the file in one chunk:
 
 ```sh
@@ -46,7 +58,13 @@ curl -sk -u <user> -H "Content-Type: application/json" -X POST \
   -d '{"operation":"INSTALL","packageFilePath":"/var/config/rest/downloads/lxtools-template-builder-1.0.0-0.noarch.rpm"}'
 ```
 
-Open **LXTools Template Builder** in Applications LX (iApps > Application Services > Applications LX).
+### Open the builder in the F5 GUI
+
+1. Log in to the BIG-IP web UI.
+2. Go to **iApps > Application Services > Applications LX**.
+3. Click **LXTools Template Builder**. The builder opens inside the BIG-IP UI.
+
+The builder is only reachable after you log in to the BIG-IP UI.
 
 To uninstall, uninstall the package `lxtools-template-builder-1.0.0-0.noarch`. Uninstalling leaves the Applications LX entry in place, and a reinstall reuses it.
 
