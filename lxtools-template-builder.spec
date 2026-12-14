@@ -1,7 +1,7 @@
 Summary: LXTools Template Builder - visual builder for AS3/FAST templates, iApps LX package (builder UI + iControl LX worker)
 Name: lxtools-template-builder
 Version: 1.0.0
-Release: 9
+Release: 0
 BuildArch: noarch
 Group: Development/Tools
 License: MIT

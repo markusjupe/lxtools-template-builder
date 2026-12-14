@@ -28,7 +28,7 @@ sha256sum -c SHA256SUMS
 Upload the RPM to `/var/config/rest/downloads/` on the BIG-IP. The upload endpoint needs a `Content-Range` header, so send the file in one chunk:
 
 ```sh
-F=lxtools-template-builder-1.0.0-9.noarch.rpm
+F=lxtools-template-builder-1.0.0-0.noarch.rpm
 N=$(stat -c %s "$F")
 curl -sk -u <user> -H "Content-Type: application/octet-stream" -H "Content-Range: 0-$((N-1))/$N" \
   -X POST https://<bigip>/mgmt/shared/file-transfer/uploads/$F --data-binary @"$F"
@@ -39,12 +39,12 @@ Install it:
 ```sh
 curl -sk -u <user> -H "Content-Type: application/json" -X POST \
   https://<bigip>/mgmt/shared/iapp/package-management-tasks \
-  -d '{"operation":"INSTALL","packageFilePath":"/var/config/rest/downloads/lxtools-template-builder-1.0.0-9.noarch.rpm"}'
+  -d '{"operation":"INSTALL","packageFilePath":"/var/config/rest/downloads/lxtools-template-builder-1.0.0-0.noarch.rpm"}'
 ```
 
 Open **LXTools Template Builder** in Applications LX (iApps > Application Services > Applications LX).
 
-To uninstall, uninstall the package `lxtools-template-builder-1.0.0-9.noarch`. Uninstalling leaves the Applications LX entry in place, and a reinstall reuses it.
+To uninstall, uninstall the package `lxtools-template-builder-1.0.0-0.noarch`. Uninstalling leaves the Applications LX entry in place, and a reinstall reuses it.
 
 
 ## Notes
