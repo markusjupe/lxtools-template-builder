@@ -1,4 +1,4 @@
-# F5 BIG-IP FAST (AS3) | Visual Template Builder
+# LXTools Template Builder
 
 Build, validate and export **F5 BIG-IP FAST** templates by drag and drop, without hand-writing YAML. Installed on the BIG-IP as an Applications LX package.
 
@@ -30,7 +30,7 @@ sha256sum -c SHA256SUMS
 Upload the RPM to `/var/config/rest/downloads/` on the BIG-IP. The upload endpoint needs a `Content-Range` header, so send the file in one chunk:
 
 ```sh
-F=FAST-AS3-Visual-Template-Builder-Workbench-LX-1.0.0-9.noarch.rpm
+F=lxtools-template-builder-1.0.0-9.noarch.rpm
 N=$(stat -c %s "$F")
 curl -sk -u <user> -H "Content-Type: application/octet-stream" -H "Content-Range: 0-$((N-1))/$N" \
   -X POST https://<bigip>/mgmt/shared/file-transfer/uploads/$F --data-binary @"$F"
@@ -41,17 +41,17 @@ Install it:
 ```sh
 curl -sk -u <user> -H "Content-Type: application/json" -X POST \
   https://<bigip>/mgmt/shared/iapp/package-management-tasks \
-  -d '{"operation":"INSTALL","packageFilePath":"/var/config/rest/downloads/FAST-AS3-Visual-Template-Builder-Workbench-LX-1.0.0-9.noarch.rpm"}'
+  -d '{"operation":"INSTALL","packageFilePath":"/var/config/rest/downloads/lxtools-template-builder-1.0.0-9.noarch.rpm"}'
 ```
 
-Open **FAST (AS3) - Visual Template Builder - Workbench (LX)** in Applications LX (iApps > Application Services > Applications LX).
+Open **LXTools Template Builder** in Applications LX (iApps > Application Services > Applications LX).
 
-To uninstall, uninstall the package `FAST-AS3-Visual-Template-Builder-Workbench-LX-1.0.0-9.noarch`. Uninstalling leaves the Applications LX entry in place, and a reinstall reuses it.
+To uninstall, uninstall the package `lxtools-template-builder-1.0.0-9.noarch`. Uninstalling leaves the Applications LX entry in place, and a reinstall reuses it.
 
 
 ## Notes
 
-- The worker at `/mgmt/shared/FAST-AS3-Visual-Template-Builder-Workbench-LX` only registers the Applications LX entry and reports its status. It does not read or change FAST templates, iApps or AS3 declarations.
+- The worker at `/mgmt/shared/lxtools/template-builder` only registers the Applications LX entry and reports its status. It does not read or change FAST templates, iApps or AS3 declarations.
 - The builder is one HTML file. Without the BIG-IP you can open `src/presentation/index.html` in any modern browser; it needs no network access.
 - Review an exported `.zip` before you import it into BIG-IP FAST yourself.
 
@@ -74,7 +74,7 @@ On a BIG-IP without a writable RPM database (its `/usr/local/var/lib/rpm` is rea
 
 ```sh
 rpmbuild -bb --define "_dbpath /var/tmp/rpmdb" --define "_tmppath /var/tmp/tmp" \
-  --define "main $PWD" --define "_topdir $PWD/build" FAST-AS3-Visual-Template-Builder-Workbench-LX.spec
+  --define "main $PWD" --define "_topdir $PWD/build" lxtools-template-builder.spec
 ```
 
 ## License

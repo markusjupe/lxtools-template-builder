@@ -1,8 +1,8 @@
 /*
- * F5 BIG-IP FAST (AS3) | Visual Template Builder - iControl LX worker (v1.0.0)
+ * LXTools Template Builder - iControl LX worker (v1.0.0)
  * Authored by Markus Jupe - for lab / debug use only
  *
- * Endpoint: /mgmt/shared/FAST-AS3-Visual-Template-Builder-Workbench-LX
+ * Endpoint: /mgmt/shared/lxtools/template-builder
  *   GET    -> package info and Applications LX registration status
  *   DELETE -> removes the Applications LX entry (run before UNINSTALL)
  *
@@ -17,15 +17,15 @@
 "use strict";
 
 var VERSION = "1.0.0";
-var BLOCK_NAME = "FAST (AS3) - Visual Template Builder - Workbench (LX)";
-var PRESENTATION = "https://localhost/iapps/FAST-AS3-Visual-Template-Builder-Workbench-LX/index.html";
+var BLOCK_NAME = "LXTools Template Builder";
+var PRESENTATION = "https://localhost/iapps/lxtools-template-builder/index.html";
 var NOOP_PROCESSOR = "https://localhost/mgmt/shared/iapp/processors/noop";
 
 function FastTemplateBuilderWorker() {
     this.state = { blockId: null, blockError: null };
 }
 
-FastTemplateBuilderWorker.prototype.WORKER_URI_PATH = "shared/FAST-AS3-Visual-Template-Builder-Workbench-LX";
+FastTemplateBuilderWorker.prototype.WORKER_URI_PATH = "shared/lxtools/template-builder";
 // Public, as in irule-editor-ng-workbench-lx. With isPublic = false, restjavad returned 404
 // for authenticated requests on BIG-IP 21.1.0.4. The worker only reports status and removes
 // its own Applications LX entry; it does not read or change configuration.
@@ -61,7 +61,7 @@ FastTemplateBuilderWorker.prototype.registerBlock = function () {
     return this.findBlocks().then(function (found) {
         if (found.length) {
             self.state.blockId = found[0].id;
-            self.logger.info("[FAST-AS3-Visual-Template-Builder-Workbench-LX] Applications LX entry exists: " + found[0].id);
+            self.logger.info("[lxtools-template-builder] Applications LX entry exists: " + found[0].id);
             return null;
         }
         var block = {
@@ -75,17 +75,17 @@ FastTemplateBuilderWorker.prototype.registerBlock = function () {
         return self.restRequestSender.sendPost(self.op(self.blocksUri(), block)).then(function (resp) {
             var b = resp.getBody() || {};
             self.state.blockId = b.id || null;
-            self.logger.info("[FAST-AS3-Visual-Template-Builder-Workbench-LX] Applications LX entry registered: " + self.state.blockId);
+            self.logger.info("[lxtools-template-builder] Applications LX entry registered: " + self.state.blockId);
         });
     }).then(null, function (err) {
         self.state.blockError = String(err && err.message ? err.message : err);
-        self.logger.warning("[FAST-AS3-Visual-Template-Builder-Workbench-LX] could not register Applications LX entry: " + self.state.blockError);
+        self.logger.warning("[lxtools-template-builder] could not register Applications LX entry: " + self.state.blockError);
     });
 };
 
 /* --------------------------- lifecycle --------------------------- */
 FastTemplateBuilderWorker.prototype.onStart = function (success) {
-    this.logger.info("[FAST-AS3-Visual-Template-Builder-Workbench-LX] worker started, version " + VERSION);
+    this.logger.info("[lxtools-template-builder] worker started, version " + VERSION);
     success();
 };
 
@@ -99,7 +99,7 @@ FastTemplateBuilderWorker.prototype.onStartCompleted = function (success) {
 /* ---------------------------- handlers --------------------------- */
 FastTemplateBuilderWorker.prototype.onGet = function (restOperation) {
     restOperation.setBody({
-        name: "FAST-AS3-Visual-Template-Builder-Workbench-LX",
+        name: "lxtools-template-builder",
         version: VERSION,
         applicationsLx: { blockId: this.state.blockId, error: this.state.blockError }
     });
@@ -118,7 +118,7 @@ FastTemplateBuilderWorker.prototype.onDelete = function (restOperation) {
         return chain.then(function () { return found.length; });
     }).then(function (n) {
         self.state.blockId = null;
-        self.logger.info("[FAST-AS3-Visual-Template-Builder-Workbench-LX] removed " + n + " Applications LX entr(y/ies)");
+        self.logger.info("[lxtools-template-builder] removed " + n + " Applications LX entr(y/ies)");
         restOperation.setBody({ code: 200, removed: n });
         self.completeRestOperation(restOperation);
     }, function (err) {
