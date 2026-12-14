@@ -8,7 +8,7 @@ Build, validate and export **F5 BIG-IP FAST** templates by drag and drop, withou
 
 ![New UI: the same template in the dark design](docs/screenshots/builder-new-ui.png)
 
-![Canvas at 150 percent zoom](docs/screenshots/canvas-zoom-150.png)
+![Form preview: the form fields an operator sees](docs/screenshots/form-preview.png)
 
 ## Features
 
