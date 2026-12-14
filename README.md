@@ -6,8 +6,6 @@ Build, validate and export **F5 BIG-IP FAST** templates by drag and drop, withou
 
 ![Builder: canvas with blocks and cables, inspector and checks](docs/screenshots/builder.png)
 
-![Canvas at 150 percent zoom](docs/screenshots/canvas-zoom-150.png)
-
 ## Features
 
 - **Visual canvas**: drag blocks, connect them and arrange them in LTM order.
